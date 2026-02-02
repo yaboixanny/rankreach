@@ -42,7 +42,6 @@
             line-height: 1.6;
         }
 
-        /* Subtle grid background */
         body::before {
             content: '';
             position: fixed;
@@ -50,7 +49,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-image: 
+            background-image:
                 linear-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(0, 212, 170, 0.03) 1px, transparent 1px);
             background-size: 60px 60px;
@@ -66,7 +65,6 @@
             z-index: 1;
         }
 
-        /* Header */
         .header {
             text-align: center;
             margin-bottom: 3rem;
@@ -120,7 +118,6 @@
             margin: 0 auto;
         }
 
-        /* Input Section */
         .input-section {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -229,7 +226,6 @@
             border-color: var(--accent-primary);
         }
 
-        /* Loading State */
         .loading {
             display: none;
             text-align: center;
@@ -259,7 +255,12 @@
             font-size: 1rem;
         }
 
-        /* Results Section */
+        .loading-step {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
         .results-section {
             display: none;
         }
@@ -274,7 +275,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Score Card */
         .score-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -321,7 +321,79 @@
             font-size: 1rem;
         }
 
-        /* Analysis Categories */
+        /* Page Speed Card */
+        .pagespeed-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pagespeed-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pagespeed-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .pagespeed-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pagespeed-metric {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+        }
+
+        .metric-value.good { color: var(--success); }
+        .metric-value.needs-improvement { color: var(--warning); }
+        .metric-value.poor { color: var(--danger); }
+
+        .metric-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .pagespeed-loading,
+        .pagespeed-error {
+            text-align: center;
+            padding: 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .pagespeed-error {
+            color: var(--warning);
+        }
+
         .analysis-grid {
             display: grid;
             gap: 1rem;
@@ -345,7 +417,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 1rem;
+            margin-bottom: 0.75rem;
         }
 
         .analysis-title {
@@ -379,6 +451,14 @@
         .analysis-score.medium { color: var(--warning); }
         .analysis-score.low { color: var(--danger); }
 
+        .analysis-why {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            padding-left: 0.5rem;
+            border-left: 2px solid var(--border-color);
+        }
+
         .analysis-content {
             color: var(--text-secondary);
             font-size: 0.95rem;
@@ -386,28 +466,29 @@
 
         .analysis-content ul {
             list-style: none;
-            margin-top: 0.75rem;
+            margin-top: 0.5rem;
         }
 
         .analysis-content li {
-            padding: 0.5rem 0;
-            padding-left: 1.5rem;
+            padding: 0.75rem;
+            padding-left: 1.75rem;
             position: relative;
-            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
         }
 
         .analysis-content li:last-child {
-            border-bottom: none;
+            margin-bottom: 0;
         }
 
         .analysis-content li::before {
             content: '';
             position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 6px;
-            height: 6px;
+            left: 0.75rem;
+            top: 1rem;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
         }
 
@@ -415,7 +496,82 @@
         .analysis-content li.missing::before { background: var(--danger); }
         .analysis-content li.partial::before { background: var(--warning); }
 
-        /* Recommendations */
+        .finding-keyword {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .finding-reason {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Transparency Signals */
+        .transparency-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .transparency-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .transparency-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 500px) {
+            .transparency-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .transparency-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+        }
+
+        .transparency-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .transparency-icon.found {
+            background: rgba(0, 212, 170, 0.2);
+            color: var(--success);
+        }
+
+        .transparency-icon.missing {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--danger);
+        }
+
+        .transparency-label {
+            font-size: 0.9rem;
+        }
+
         .recommendations {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -479,7 +635,6 @@
             font-size: 0.9rem;
         }
 
-        /* Fallback Section */
         .fallback-section {
             display: none;
             margin-top: 1.5rem;
@@ -501,7 +656,6 @@
             color: var(--warning);
         }
 
-        /* Footer */
         .footer {
             text-align: center;
             padding: 3rem 0;
@@ -518,7 +672,6 @@
             text-decoration: underline;
         }
 
-        /* Error State */
         .error-message {
             background: rgba(255, 107, 107, 0.1);
             border: 1px solid rgba(255, 107, 107, 0.3);
@@ -533,7 +686,44 @@
             display: block;
         }
 
-        /* Responsive */
+        .api-key-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .api-key-toggle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .api-key-toggle:hover {
+            color: var(--accent-primary);
+        }
+
+        .api-key-input {
+            display: none;
+            margin-top: 0.75rem;
+        }
+
+        .api-key-input.active {
+            display: block;
+        }
+
+        .api-key-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .api-key-hint a {
+            color: var(--accent-primary);
+        }
+
         @media (max-width: 640px) {
             .container {
                 padding: 1rem;
@@ -586,9 +776,26 @@
                 </button>
             </div>
 
+            <div class="api-key-section">
+                <div class="api-key-toggle" onclick="toggleApiKey()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    PageSpeed Insights API Key (optional)
+                </div>
+                <div class="api-key-input" id="apiKeySection">
+                    <input type="text" id="apiKey" placeholder="Enter your Google PageSpeed API key">
+                    <p class="api-key-hint">
+                        Get a free API key from <a href="https://developers.google.com/speed/docs/insights/v5/get-started#key" target="_blank">Google Cloud Console</a>.
+                        Without a key, page speed analysis will be skipped.
+                    </p>
+                </div>
+            </div>
+
             <div class="fallback-section" id="fallbackSection">
                 <div class="fallback-notice">
-                    ⚠️ Unable to fetch the URL directly. Please paste your landing page content below.
+                    ⚠️ Unable to fetch the URL directly. This often happens with JavaScript-rendered sites. Please paste your landing page content below (right-click page → Inspect → copy the HTML).
                 </div>
                 <div class="input-group">
                     <label for="pageContent">Page Content</label>
@@ -601,6 +808,7 @@
         <div class="loading" id="loadingState">
             <div class="spinner"></div>
             <p class="loading-text">Analyzing your landing page...</p>
+            <p class="loading-step" id="loadingStep">Fetching page content</p>
         </div>
 
         <section class="results-section" id="resultsSection">
@@ -608,6 +816,26 @@
                 <div class="score-label">Landing Page Relevance Score</div>
                 <div class="score-value" id="overallScore">--</div>
                 <p class="score-summary" id="scoreSummary">Analyzing...</p>
+            </div>
+
+            <!-- Page Speed Section -->
+            <div class="pagespeed-card" id="pagespeedCard">
+                <div class="pagespeed-title">
+                    <span>⚡</span> Page Speed (Mobile)
+                </div>
+                <div id="pagespeedContent">
+                    <div class="pagespeed-loading">Checking page speed...</div>
+                </div>
+            </div>
+
+            <!-- Transparency Signals -->
+            <div class="transparency-card">
+                <div class="transparency-title">
+                    <span>🛡️</span> Transparency Signals
+                </div>
+                <div class="transparency-grid" id="transparencyGrid">
+                    <!-- Will be populated -->
+                </div>
             </div>
 
             <div class="analysis-grid" id="analysisGrid">
@@ -633,38 +861,47 @@
     </div>
 
     <script>
-        // Configuration - Update this with your Cloudflare Worker URL
-        const WORKER_URL = 'https://qualityscore-fetcher.alxndrstfn.workers.dev'; // e.g., https://page-fetcher.your-subdomain.workers.dev
+        // Configuration
+        const WORKER_URL = 'https://qualityscore-fetcher.alxndrstfn.workers.dev';
+        const PAGESPEED_API_KEY = 'AIzaSyCvaD_x4S5dJgmDnvnm9eWdGjfFch6TDp8';
 
         // DOM Elements
         const pageUrlInput = document.getElementById('pageUrl');
         const keywordsInput = document.getElementById('keywords');
         const analyzeBtn = document.getElementById('analyzeBtn');
         const loadingState = document.getElementById('loadingState');
+        const loadingStep = document.getElementById('loadingStep');
         const resultsSection = document.getElementById('resultsSection');
         const errorMessage = document.getElementById('errorMessage');
         const fallbackSection = document.getElementById('fallbackSection');
         const pageContentInput = document.getElementById('pageContent');
+        const apiKeyInput = document.getElementById('apiKey');
 
-        // Show error
+        // Toggle API key input
+        function toggleApiKey() {
+            document.getElementById('apiKeySection').classList.toggle('active');
+        }
+
         function showError(message) {
             errorMessage.textContent = message;
             errorMessage.classList.add('active');
         }
 
-        // Hide error
         function hideError() {
             errorMessage.classList.remove('active');
         }
 
-        // Show loading
-        function showLoading() {
+        function showLoading(step = 'Fetching page content') {
             loadingState.classList.add('active');
+            loadingStep.textContent = step;
             resultsSection.classList.remove('active');
             analyzeBtn.disabled = true;
         }
 
-        // Hide loading
+        function updateLoadingStep(step) {
+            loadingStep.textContent = step;
+        }
+
         function hideLoading() {
             loadingState.classList.remove('active');
             analyzeBtn.disabled = false;
@@ -672,21 +909,6 @@
 
         // Fetch page content via Worker
         async function fetchPageContent(url) {
-            // If no worker URL configured, try direct fetch (will likely fail due to CORS)
-            if (WORKER_URL === 'YOUR_CLOUDFLARE_WORKER_URL') {
-                // Try direct fetch first
-                try {
-                    const response = await fetch(url, { mode: 'cors' });
-                    if (response.ok) {
-                        return await response.text();
-                    }
-                } catch (e) {
-                    // Direct fetch failed, show fallback
-                    return null;
-                }
-                return null;
-            }
-
             try {
                 const response = await fetch(`${WORKER_URL}?url=${encodeURIComponent(url)}`);
                 if (!response.ok) {
@@ -700,32 +922,83 @@
             }
         }
 
+        // Fetch PageSpeed Insights
+        async function fetchPageSpeedInsights(url, apiKey) {
+            // Use built-in key if none provided
+            const key = apiKey || PAGESPEED_API_KEY;
+            if (!key) {
+                return null;
+            }
+
+            try {
+                const apiUrl = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(url)}&strategy=mobile&key=${key}`;
+                const response = await fetch(apiUrl);
+
+                if (!response.ok) {
+                    console.error('PageSpeed API error:', response.status);
+                    return null;
+                }
+
+                const data = await response.json();
+
+                // Extract key metrics
+                const metrics = data.lighthouseResult?.audits;
+                const categories = data.lighthouseResult?.categories;
+
+                return {
+                    performance: Math.round((categories?.performance?.score || 0) * 100),
+                    lcp: metrics?.['largest-contentful-paint']?.displayValue || 'N/A',
+                    lcpScore: metrics?.['largest-contentful-paint']?.score || 0,
+                    cls: metrics?.['cumulative-layout-shift']?.displayValue || 'N/A',
+                    clsScore: metrics?.['cumulative-layout-shift']?.score || 0,
+                    fcp: metrics?.['first-contentful-paint']?.displayValue || 'N/A',
+                    fcpScore: metrics?.['first-contentful-paint']?.score || 0
+                };
+            } catch (error) {
+                console.error('PageSpeed fetch error:', error);
+                return null;
+            }
+        }
+
         // Parse HTML and extract relevant data
         function parsePageContent(html) {
             const parser = new DOMParser();
             const doc = parser.parseFromString(html, 'text/html');
 
-            // Extract text content
             const title = doc.querySelector('title')?.textContent || '';
             const metaDescription = doc.querySelector('meta[name="description"]')?.getAttribute('content') || '';
             const h1s = Array.from(doc.querySelectorAll('h1')).map(el => el.textContent.trim());
             const h2s = Array.from(doc.querySelectorAll('h2')).map(el => el.textContent.trim());
             const h3s = Array.from(doc.querySelectorAll('h3')).map(el => el.textContent.trim());
-            
-            // Get body text (excluding scripts and styles)
-            const bodyClone = doc.body.cloneNode(true);
-            bodyClone.querySelectorAll('script, style, noscript').forEach(el => el.remove());
+
+            // Get body text
+            const bodyClone = doc.body ? doc.body.cloneNode(true) : doc.documentElement.cloneNode(true);
+            bodyClone.querySelectorAll('script, style, noscript, header, nav, footer').forEach(el => el.remove());
             const bodyText = bodyClone.textContent.replace(/\s+/g, ' ').trim();
+
+            // Get first few paragraphs (first 500 chars after removing extra whitespace)
+            const paragraphs = Array.from(doc.querySelectorAll('p')).map(p => p.textContent.trim()).filter(t => t.length > 20);
+            const firstParagraphs = paragraphs.slice(0, 3).join(' ');
+            const openingContent = firstParagraphs || bodyText.slice(0, 500);
 
             // Check for forms and CTAs
             const forms = doc.querySelectorAll('form');
             const buttons = doc.querySelectorAll('button, input[type="submit"], .btn, .button, [class*="cta"]');
             const phoneNumbers = bodyText.match(/[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}/g) || [];
-            
+
+            // Check for trust/transparency signals
+            const hasPrivacyLink = doc.querySelector('a[href*="privacy"]') !== null ||
+                                   /privacy\s*policy/i.test(bodyText);
+            const hasTermsLink = doc.querySelector('a[href*="terms"]') !== null ||
+                                 /terms\s*(of\s*service|and\s*conditions)/i.test(bodyText);
+            const hasContactInfo = phoneNumbers.length > 0 ||
+                                   doc.querySelector('a[href^="mailto:"]') !== null ||
+                                   doc.querySelector('a[href^="tel:"]') !== null;
+            const hasAddress = /\d+\s+[\w\s]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|drive|dr|lane|ln|way|court|ct)/i.test(bodyText);
+
             // Check for trust signals
-            const hasTestimonials = /testimonial|review|rating|star/i.test(html);
-            const hasTrustBadges = /trust|secure|certified|guarantee|badge/i.test(html);
-            const hasPrivacyPolicy = doc.querySelector('a[href*="privacy"]') !== null;
+            const hasTestimonials = /testimonial|review|rating|star|customer\s*said/i.test(html);
+            const hasTrustBadges = /trust|secure|certified|guarantee|badge|ssl|verified/i.test(html);
 
             return {
                 title,
@@ -734,185 +1007,319 @@
                 h2s,
                 h3s,
                 bodyText,
+                openingContent,
                 wordCount: bodyText.split(/\s+/).length,
                 hasForm: forms.length > 0,
                 formCount: forms.length,
                 ctaCount: buttons.length,
                 phoneNumbers,
+                hasPrivacyLink,
+                hasTermsLink,
+                hasContactInfo,
+                hasAddress,
                 hasTestimonials,
-                hasTrustBadges,
-                hasPrivacyPolicy
+                hasTrustBadges
             };
         }
 
-        // Analyze keyword presence
+        // Analyze keyword presence with detailed reasoning
         function analyzeKeywords(pageData, keywords) {
             const results = {
-                title: { found: [], missing: [], partial: [] },
-                metaDescription: { found: [], missing: [], partial: [] },
-                h1: { found: [], missing: [], partial: [] },
-                h2h3: { found: [], missing: [], partial: [] },
-                bodyContent: { found: [], missing: [], partial: [] }
+                h1: { findings: [], score: 0 },
+                openingContent: { findings: [], score: 0 },
+                title: { findings: [], score: 0 },
+                metaDescription: { findings: [], score: 0 },
+                bodyContent: { findings: [], score: 0 }
             };
+
+            const h1Text = pageData.h1s.join(' ').toLowerCase();
+            const openingText = pageData.openingContent.toLowerCase();
+            const titleText = pageData.title.toLowerCase();
+            const metaText = pageData.metaDescription.toLowerCase();
+            const bodyLower = pageData.bodyText.toLowerCase();
 
             keywords.forEach(keyword => {
                 const kw = keyword.toLowerCase().trim();
                 const kwWords = kw.split(/\s+/);
 
-                // Check title
-                if (pageData.title.toLowerCase().includes(kw)) {
-                    results.title.found.push(keyword);
-                } else if (kwWords.some(w => pageData.title.toLowerCase().includes(w))) {
-                    results.title.partial.push(keyword);
-                } else {
-                    results.title.missing.push(keyword);
-                }
-
-                // Check meta description
-                if (pageData.metaDescription.toLowerCase().includes(kw)) {
-                    results.metaDescription.found.push(keyword);
-                } else if (kwWords.some(w => pageData.metaDescription.toLowerCase().includes(w))) {
-                    results.metaDescription.partial.push(keyword);
-                } else {
-                    results.metaDescription.missing.push(keyword);
-                }
-
-                // Check H1
-                const h1Text = pageData.h1s.join(' ').toLowerCase();
+                // H1 Analysis
                 if (h1Text.includes(kw)) {
-                    results.h1.found.push(keyword);
-                } else if (kwWords.some(w => h1Text.includes(w))) {
-                    results.h1.partial.push(keyword);
+                    results.h1.findings.push({
+                        keyword,
+                        status: 'found',
+                        reason: `Exact match found in H1: "${pageData.h1s.find(h => h.toLowerCase().includes(kw)) || pageData.h1s[0]}"`
+                    });
+                    results.h1.score += 100;
+                } else if (kwWords.length > 1 && kwWords.every(w => h1Text.includes(w))) {
+                    results.h1.findings.push({
+                        keyword,
+                        status: 'partial',
+                        reason: `All words found but not as exact phrase. H1 contains "${kwWords.filter(w => h1Text.includes(w)).join('", "')}" separately`
+                    });
+                    results.h1.score += 50;
+                } else if (kwWords.some(w => w.length > 3 && h1Text.includes(w))) {
+                    const matchedWords = kwWords.filter(w => w.length > 3 && h1Text.includes(w));
+                    results.h1.findings.push({
+                        keyword,
+                        status: 'partial',
+                        reason: `Partial match: found "${matchedWords.join('", "')}" but missing "${kwWords.filter(w => !h1Text.includes(w)).join('", "')}"`
+                    });
+                    results.h1.score += 25;
                 } else {
-                    results.h1.missing.push(keyword);
+                    results.h1.findings.push({
+                        keyword,
+                        status: 'missing',
+                        reason: pageData.h1s.length === 0 ? 'No H1 heading found on page' : `Keyword not present in H1: "${pageData.h1s[0]}"`
+                    });
                 }
 
-                // Check H2/H3
-                const h2h3Text = [...pageData.h2s, ...pageData.h3s].join(' ').toLowerCase();
-                if (h2h3Text.includes(kw)) {
-                    results.h2h3.found.push(keyword);
-                } else if (kwWords.some(w => h2h3Text.includes(w))) {
-                    results.h2h3.partial.push(keyword);
+                // Opening Content Analysis (first few paragraphs)
+                if (openingText.includes(kw)) {
+                    results.openingContent.findings.push({
+                        keyword,
+                        status: 'found',
+                        reason: 'Exact keyword appears in the first few paragraphs, signaling immediate relevance to visitors'
+                    });
+                    results.openingContent.score += 100;
+                } else if (kwWords.length > 1 && kwWords.every(w => openingText.includes(w))) {
+                    results.openingContent.findings.push({
+                        keyword,
+                        status: 'partial',
+                        reason: 'All keyword words appear in opening content but not as an exact phrase'
+                    });
+                    results.openingContent.score += 50;
+                } else if (kwWords.some(w => w.length > 3 && openingText.includes(w))) {
+                    const matchedWords = kwWords.filter(w => w.length > 3 && openingText.includes(w));
+                    results.openingContent.findings.push({
+                        keyword,
+                        status: 'partial',
+                        reason: `Only "${matchedWords.join('", "')}" found in opening paragraphs`
+                    });
+                    results.openingContent.score += 25;
                 } else {
-                    results.h2h3.missing.push(keyword);
+                    results.openingContent.findings.push({
+                        keyword,
+                        status: 'missing',
+                        reason: 'Keyword not mentioned in opening content. Visitors may not immediately see relevance to their search'
+                    });
                 }
 
-                // Check body content
-                const bodyLower = pageData.bodyText.toLowerCase();
-                if (bodyLower.includes(kw)) {
-                    results.bodyContent.found.push(keyword);
-                } else if (kwWords.some(w => bodyLower.includes(w))) {
-                    results.bodyContent.partial.push(keyword);
+                // Title Analysis
+                if (titleText.includes(kw)) {
+                    results.title.findings.push({
+                        keyword,
+                        status: 'found',
+                        reason: `Exact match in title tag helps Google understand page relevance`
+                    });
+                    results.title.score += 100;
+                } else if (kwWords.length > 1 && kwWords.every(w => titleText.includes(w))) {
+                    results.title.findings.push({
+                        keyword,
+                        status: 'partial',
+                        reason: 'Words present but not as exact phrase in title'
+                    });
+                    results.title.score += 50;
+                } else if (kwWords.some(w => w.length > 3 && titleText.includes(w))) {
+                    results.title.findings.push({
+                        keyword,
+                        status: 'partial',
+                        reason: `Title only contains some keyword words: "${kwWords.filter(w => titleText.includes(w)).join('", "')}"`
+                    });
+                    results.title.score += 25;
                 } else {
-                    results.bodyContent.missing.push(keyword);
+                    results.title.findings.push({
+                        keyword,
+                        status: 'missing',
+                        reason: `Current title "${pageData.title}" doesn't include this keyword`
+                    });
                 }
+
+                // Meta Description Analysis
+                if (metaText.includes(kw)) {
+                    results.metaDescription.findings.push({
+                        keyword,
+                        status: 'found',
+                        reason: 'Keyword in meta description helps match ad copy to landing page'
+                    });
+                    results.metaDescription.score += 100;
+                } else if (kwWords.some(w => w.length > 3 && metaText.includes(w))) {
+                    results.metaDescription.findings.push({
+                        keyword,
+                        status: 'partial',
+                        reason: pageData.metaDescription ? 'Only partial keyword match in meta description' : 'Meta description exists but keyword not included'
+                    });
+                    results.metaDescription.score += 25;
+                } else {
+                    results.metaDescription.findings.push({
+                        keyword,
+                        status: 'missing',
+                        reason: pageData.metaDescription ? 'Keyword not in meta description' : 'No meta description found on page'
+                    });
+                }
+
+                // Body Content Analysis
+                const keywordCount = (bodyLower.match(new RegExp(kw, 'g')) || []).length;
+                if (keywordCount >= 3) {
+                    results.bodyContent.findings.push({
+                        keyword,
+                        status: 'found',
+                        reason: `Appears ${keywordCount} times throughout the page, showing topical focus`
+                    });
+                    results.bodyContent.score += 100;
+                } else if (keywordCount > 0) {
+                    results.bodyContent.findings.push({
+                        keyword,
+                        status: 'partial',
+                        reason: `Only appears ${keywordCount} time(s). Consider adding more natural mentions (aim for 3-5)`
+                    });
+                    results.bodyContent.score += 50;
+                } else if (kwWords.every(w => bodyLower.includes(w))) {
+                    results.bodyContent.findings.push({
+                        keyword,
+                        status: 'partial',
+                        reason: 'Individual words found but exact phrase never appears together'
+                    });
+                    results.bodyContent.score += 25;
+                } else {
+                    results.bodyContent.findings.push({
+                        keyword,
+                        status: 'missing',
+                        reason: 'Keyword not found in body content. Page may not appear relevant for this search term'
+                    });
+                }
+            });
+
+            // Normalize scores to 0-100
+            const keywordCount = keywords.length;
+            Object.keys(results).forEach(key => {
+                results[key].score = Math.round(results[key].score / keywordCount);
             });
 
             return results;
         }
 
-        // Calculate keyword density
-        function calculateKeywordDensity(bodyText, keywords) {
-            const wordCount = bodyText.split(/\s+/).length;
-            const bodyLower = bodyText.toLowerCase();
-            
-            const densities = {};
-            keywords.forEach(kw => {
-                const regex = new RegExp(kw.toLowerCase().trim(), 'gi');
-                const matches = bodyLower.match(regex) || [];
-                densities[kw] = ((matches.length / wordCount) * 100).toFixed(2);
-            });
-
-            return densities;
-        }
-
         // Generate recommendations
-        function generateRecommendations(pageData, keywordResults, keywords) {
+        function generateRecommendations(pageData, keywordResults, keywords, pageSpeedData) {
             const recommendations = [];
 
-            // Title recommendations
-            if (keywordResults.title.missing.length > 0) {
-                recommendations.push({
-                    priority: 'high',
-                    title: 'Add primary keywords to your page title',
-                    description: `Your title tag is missing: "${keywordResults.title.missing.join('", "')}". Include your most important keyword naturally in the title for better relevance signals.`
-                });
-            }
-
-            // Meta description recommendations
-            if (keywordResults.metaDescription.missing.length > 0) {
-                recommendations.push({
-                    priority: 'high',
-                    title: 'Optimize your meta description',
-                    description: `Add these keywords to your meta description: "${keywordResults.metaDescription.missing.join('", "')}". This improves ad-to-landing-page message match.`
-                });
-            }
-
             // H1 recommendations
+            const h1MissingCount = keywordResults.h1.findings.filter(f => f.status === 'missing').length;
             if (pageData.h1s.length === 0) {
                 recommendations.push({
                     priority: 'high',
-                    title: 'Add an H1 heading',
-                    description: 'Your page is missing an H1 heading. Add a clear, keyword-rich H1 that matches your ad messaging.'
+                    title: 'Add an H1 heading with your primary keyword',
+                    description: `Your page is missing an H1 heading. Add a clear headline like "Professional ${keywords[0]} Services" or similar that includes your main keyword.`
                 });
-            } else if (keywordResults.h1.missing.length === keywords.length) {
+            } else if (h1MissingCount === keywords.length) {
                 recommendations.push({
                     priority: 'high',
-                    title: 'Include keywords in your H1',
-                    description: `Your H1 doesn't contain any target keywords. Rewrite it to include "${keywords[0]}" for better relevance.`
+                    title: 'Rewrite your H1 to include target keywords',
+                    description: `Your H1 "${pageData.h1s[0]}" doesn't contain any target keywords. The H1 should match what users searched for to confirm they're in the right place.`
                 });
             }
 
-            // Content recommendations
+            // Opening content recommendations
+            const openingMissingCount = keywordResults.openingContent.findings.filter(f => f.status === 'missing').length;
+            if (openingMissingCount > keywords.length / 2) {
+                recommendations.push({
+                    priority: 'high',
+                    title: 'Add keywords to your opening paragraphs',
+                    description: 'Most target keywords are missing from your first few paragraphs. Mention your main keyword naturally within the first 100 words so visitors immediately see relevance.'
+                });
+            }
+
+            // Title recommendations
+            const titleMissingCount = keywordResults.title.findings.filter(f => f.status === 'missing').length;
+            if (titleMissingCount > 0) {
+                recommendations.push({
+                    priority: 'high',
+                    title: 'Optimize your page title',
+                    description: `Add "${keywordResults.title.findings.find(f => f.status === 'missing')?.keyword}" to your title tag. The title is a key relevance signal for Quality Score.`
+                });
+            }
+
+            // Meta description
+            if (!pageData.metaDescription) {
+                recommendations.push({
+                    priority: 'high',
+                    title: 'Add a meta description',
+                    description: 'Your page has no meta description. Add one that includes your target keywords and matches your ad copy messaging.'
+                });
+            } else if (keywordResults.metaDescription.score < 50) {
+                recommendations.push({
+                    priority: 'medium',
+                    title: 'Improve meta description keyword coverage',
+                    description: 'Your meta description is missing key terms. Rewrite it to include your primary keywords while maintaining compelling copy.'
+                });
+            }
+
+            // Privacy/Transparency
+            if (!pageData.hasPrivacyLink) {
+                recommendations.push({
+                    priority: 'high',
+                    title: 'Add a Privacy Policy link',
+                    description: 'No privacy policy link detected. Google considers this a transparency signal. Add a visible link to your privacy policy in the footer.'
+                });
+            }
+
+            // Contact info
+            if (!pageData.hasContactInfo) {
+                recommendations.push({
+                    priority: 'medium',
+                    title: 'Display contact information',
+                    description: 'No phone number, email, or contact link found. Adding visible contact info improves trust and can help conversion rates.'
+                });
+            }
+
+            // Content depth
             if (pageData.wordCount < 300) {
                 recommendations.push({
                     priority: 'medium',
-                    title: 'Add more content to your page',
-                    description: `Your page has only ${pageData.wordCount} words. Aim for at least 500-800 words of relevant content to demonstrate topical depth.`
+                    title: 'Add more content',
+                    description: `Your page only has ~${pageData.wordCount} words. Aim for 500-800 words minimum to demonstrate expertise and provide value to visitors.`
                 });
             }
 
-            // CTA recommendations
+            // CTA
             if (!pageData.hasForm && pageData.ctaCount === 0) {
                 recommendations.push({
                     priority: 'high',
                     title: 'Add a clear call-to-action',
-                    description: 'Your page lacks forms or clear CTAs. Add a prominent contact form or action button above the fold.'
+                    description: 'No forms or clear CTAs detected. Add a prominent action button or contact form above the fold.'
                 });
             }
 
-            // Trust signal recommendations
+            // Page speed recommendations
+            if (pageSpeedData) {
+                if (pageSpeedData.lcpScore < 0.5) {
+                    recommendations.push({
+                        priority: 'high',
+                        title: 'Improve Largest Contentful Paint (LCP)',
+                        description: `Your LCP is ${pageSpeedData.lcp}, which is slow. Optimize images, reduce server response time, and minimize render-blocking resources. Aim for under 2.5 seconds.`
+                    });
+                }
+                if (pageSpeedData.clsScore < 0.5) {
+                    recommendations.push({
+                        priority: 'medium',
+                        title: 'Fix Cumulative Layout Shift (CLS)',
+                        description: `Your CLS is ${pageSpeedData.cls}. Elements are shifting during load. Set explicit dimensions on images/videos and avoid inserting content above existing content.`
+                    });
+                }
+                if (pageSpeedData.performance < 50) {
+                    recommendations.push({
+                        priority: 'high',
+                        title: 'Improve overall page speed',
+                        description: `Mobile performance score is ${pageSpeedData.performance}/100. Slow pages hurt Quality Score and increase bounce rates. Consider lazy loading, compression, and CDN usage.`
+                    });
+                }
+            }
+
+            // Social proof
             if (!pageData.hasTestimonials) {
                 recommendations.push({
-                    priority: 'medium',
-                    title: 'Add social proof',
-                    description: 'Consider adding testimonials, reviews, or case studies to build trust and improve conversion rates.'
-                });
-            }
-
-            if (!pageData.hasTrustBadges) {
-                recommendations.push({
                     priority: 'low',
-                    title: 'Add trust badges',
-                    description: 'Include trust indicators like security badges, certifications, or guarantees to increase visitor confidence.'
-                });
-            }
-
-            // Phone number for local businesses
-            if (pageData.phoneNumbers.length === 0) {
-                recommendations.push({
-                    priority: 'medium',
-                    title: 'Display contact information prominently',
-                    description: 'No phone number detected. For local businesses, displaying a phone number can improve trust and conversion rates.'
-                });
-            }
-
-            // Subheading recommendations
-            if (pageData.h2s.length < 2) {
-                recommendations.push({
-                    priority: 'medium',
-                    title: 'Add more section headings',
-                    description: 'Use H2 and H3 headings to structure your content and include secondary keywords. This helps both users and search engines understand your page.'
+                    title: 'Add social proof',
+                    description: 'No testimonials or reviews detected. Adding customer testimonials can improve trust and conversion rates.'
                 });
             }
 
@@ -920,48 +1327,116 @@
         }
 
         // Calculate overall score
-        function calculateScore(pageData, keywordResults, keywords) {
+        function calculateScore(pageData, keywordResults, pageSpeedData) {
             let score = 0;
-            const totalKeywords = keywords.length;
+            let maxScore = 0;
 
-            // Title score (20 points max)
-            score += (keywordResults.title.found.length / totalKeywords) * 15;
-            score += (keywordResults.title.partial.length / totalKeywords) * 5;
+            // H1 Match (25 points) - Critical for ad-to-page relevance
+            score += keywordResults.h1.score * 0.25;
+            maxScore += 25;
 
-            // Meta description score (15 points max)
-            score += (keywordResults.metaDescription.found.length / totalKeywords) * 10;
-            score += (keywordResults.metaDescription.partial.length / totalKeywords) * 5;
+            // Opening Content (20 points) - First impression relevance
+            score += keywordResults.openingContent.score * 0.20;
+            maxScore += 20;
 
-            // H1 score (20 points max)
-            if (pageData.h1s.length > 0) {
-                score += 5;
-                score += (keywordResults.h1.found.length / totalKeywords) * 10;
-                score += (keywordResults.h1.partial.length / totalKeywords) * 5;
+            // Title (15 points)
+            score += keywordResults.title.score * 0.15;
+            maxScore += 15;
+
+            // Meta Description (10 points)
+            score += keywordResults.metaDescription.score * 0.10;
+            maxScore += 10;
+
+            // Body Content (10 points)
+            score += keywordResults.bodyContent.score * 0.10;
+            maxScore += 10;
+
+            // Transparency signals (10 points)
+            let transparencyScore = 0;
+            if (pageData.hasPrivacyLink) transparencyScore += 5;
+            if (pageData.hasContactInfo) transparencyScore += 3;
+            if (pageData.hasTermsLink) transparencyScore += 2;
+            score += transparencyScore;
+            maxScore += 10;
+
+            // Page speed (10 points) - if available
+            if (pageSpeedData) {
+                let speedScore = 0;
+                speedScore += (pageSpeedData.lcpScore || 0) * 4;
+                speedScore += (pageSpeedData.clsScore || 0) * 3;
+                speedScore += ((pageSpeedData.performance || 0) / 100) * 3;
+                score += speedScore;
             }
-
-            // Body content score (15 points max)
-            score += (keywordResults.bodyContent.found.length / totalKeywords) * 10;
-            score += (keywordResults.bodyContent.partial.length / totalKeywords) * 5;
-
-            // Content depth (10 points max)
-            if (pageData.wordCount >= 800) score += 10;
-            else if (pageData.wordCount >= 500) score += 7;
-            else if (pageData.wordCount >= 300) score += 4;
-
-            // CTA/Form presence (10 points max)
-            if (pageData.hasForm) score += 10;
-            else if (pageData.ctaCount > 0) score += 5;
-
-            // Trust signals (10 points max)
-            if (pageData.hasTestimonials) score += 4;
-            if (pageData.hasTrustBadges) score += 3;
-            if (pageData.hasPrivacyPolicy) score += 3;
+            maxScore += 10;
 
             return Math.min(100, Math.round(score));
         }
 
+        // Render PageSpeed results
+        function renderPageSpeed(data) {
+            const container = document.getElementById('pagespeedContent');
+
+            if (!data) {
+                container.innerHTML = `
+                    <div class="pagespeed-error">
+                        Page speed analysis skipped. Add a <a href="https://developers.google.com/speed/docs/insights/v5/get-started#key" target="_blank" style="color: var(--accent-primary);">free API key</a> to enable.
+                    </div>
+                `;
+                return;
+            }
+
+            const getScoreClass = (score) => {
+                if (score >= 0.9) return 'good';
+                if (score >= 0.5) return 'needs-improvement';
+                return 'poor';
+            };
+
+            const perfClass = data.performance >= 90 ? 'good' : (data.performance >= 50 ? 'needs-improvement' : 'poor');
+
+            container.innerHTML = `
+                <div class="pagespeed-grid">
+                    <div class="pagespeed-metric">
+                        <div class="metric-label">Performance</div>
+                        <div class="metric-value ${perfClass}">${data.performance}</div>
+                        <div class="metric-desc">Overall mobile score</div>
+                    </div>
+                    <div class="pagespeed-metric">
+                        <div class="metric-label">LCP</div>
+                        <div class="metric-value ${getScoreClass(data.lcpScore)}">${data.lcp}</div>
+                        <div class="metric-desc">Largest Contentful Paint</div>
+                    </div>
+                    <div class="pagespeed-metric">
+                        <div class="metric-label">CLS</div>
+                        <div class="metric-value ${getScoreClass(data.clsScore)}">${data.cls}</div>
+                        <div class="metric-desc">Cumulative Layout Shift</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render transparency signals
+        function renderTransparency(pageData) {
+            const grid = document.getElementById('transparencyGrid');
+
+            const signals = [
+                { label: 'Privacy Policy Link', found: pageData.hasPrivacyLink },
+                { label: 'Terms of Service', found: pageData.hasTermsLink },
+                { label: 'Contact Information', found: pageData.hasContactInfo },
+                { label: 'Physical Address', found: pageData.hasAddress }
+            ];
+
+            grid.innerHTML = signals.map(signal => `
+                <div class="transparency-item">
+                    <div class="transparency-icon ${signal.found ? 'found' : 'missing'}">
+                        ${signal.found ? '✓' : '✗'}
+                    </div>
+                    <div class="transparency-label">${signal.label}</div>
+                </div>
+            `).join('');
+        }
+
         // Render results
-        function renderResults(pageData, keywordResults, keywords, recommendations, score) {
+        function renderResults(pageData, keywordResults, keywords, recommendations, score, pageSpeedData) {
             // Update score
             const scoreEl = document.getElementById('overallScore');
             scoreEl.textContent = score;
@@ -984,24 +1459,53 @@
                 summaryEl.textContent = 'Needs work. Your landing page has significant optimization opportunities.';
             }
 
+            // Render page speed
+            renderPageSpeed(pageSpeedData);
+
+            // Render transparency
+            renderTransparency(pageData);
+
             // Render analysis cards
             const analysisGrid = document.getElementById('analysisGrid');
             analysisGrid.innerHTML = '';
 
             const sections = [
-                { key: 'title', name: 'Page Title', icon: '📝' },
-                { key: 'metaDescription', name: 'Meta Description', icon: '📋' },
-                { key: 'h1', name: 'H1 Heading', icon: '🎯' },
-                { key: 'h2h3', name: 'Subheadings', icon: '📑' },
-                { key: 'bodyContent', name: 'Body Content', icon: '📄' }
+                {
+                    key: 'h1',
+                    name: 'H1 Headline Match',
+                    icon: '🎯',
+                    why: 'The H1 is the first thing visitors see. It should match their search query to confirm they\'re in the right place.'
+                },
+                {
+                    key: 'openingContent',
+                    name: 'Opening Paragraphs',
+                    icon: '📖',
+                    why: 'Keywords in the first few paragraphs signal immediate relevance. Visitors decide in seconds if the page matches their intent.'
+                },
+                {
+                    key: 'title',
+                    name: 'Page Title',
+                    icon: '📝',
+                    why: 'The title tag is a primary relevance signal for Google Ads Quality Score and appears in browser tabs.'
+                },
+                {
+                    key: 'metaDescription',
+                    name: 'Meta Description',
+                    icon: '📋',
+                    why: 'While not a direct ranking factor, meta descriptions help match ad copy to landing page messaging.'
+                },
+                {
+                    key: 'bodyContent',
+                    name: 'Body Content',
+                    icon: '📄',
+                    why: 'Overall keyword presence throughout the page demonstrates topical relevance and expertise.'
+                }
             ];
 
             sections.forEach(section => {
                 const data = keywordResults[section.key];
-                const total = keywords.length;
-                const foundCount = data.found.length + (data.partial.length * 0.5);
-                const sectionScore = Math.round((foundCount / total) * 100);
-                
+                const sectionScore = data.score;
+
                 let scoreClass = 'low';
                 if (sectionScore >= 70) scoreClass = 'high';
                 else if (sectionScore >= 40) scoreClass = 'medium';
@@ -1016,11 +1520,15 @@
                         </div>
                         <span class="analysis-score ${scoreClass}">${sectionScore}%</span>
                     </div>
+                    <div class="analysis-why">${section.why}</div>
                     <div class="analysis-content">
                         <ul>
-                            ${data.found.map(kw => `<li class="found">✓ "${kw}" found</li>`).join('')}
-                            ${data.partial.map(kw => `<li class="partial">◐ "${kw}" partially matched</li>`).join('')}
-                            ${data.missing.map(kw => `<li class="missing">✗ "${kw}" not found</li>`).join('')}
+                            ${data.findings.map(f => `
+                                <li class="${f.status}">
+                                    <span class="finding-keyword">"${f.keyword}"</span>
+                                    <span class="finding-reason">${f.reason}</span>
+                                </li>
+                            `).join('')}
                         </ul>
                     </div>
                 `;
@@ -1034,6 +1542,10 @@
             if (recommendations.length === 0) {
                 recommendationsList.innerHTML = '<p style="color: var(--success);">🎉 Great job! No critical improvements needed.</p>';
             } else {
+                // Sort by priority
+                const priorityOrder = { high: 0, medium: 1, low: 2 };
+                recommendations.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
+
                 recommendations.forEach(rec => {
                     const item = document.createElement('div');
                     item.className = 'recommendation-item';
@@ -1053,9 +1565,10 @@
         // Main analyze function
         async function analyzePage() {
             hideError();
-            
+
             const url = pageUrlInput.value.trim();
             const keywordsRaw = keywordsInput.value.trim();
+            const apiKey = apiKeyInput.value.trim();
 
             if (!url) {
                 showError('Please enter a landing page URL');
@@ -1067,26 +1580,30 @@
                 return;
             }
 
-            // Parse keywords
             const keywords = keywordsRaw.split(',').map(k => k.trim()).filter(k => k.length > 0);
             if (keywords.length === 0) {
                 showError('Please enter valid keywords separated by commas');
                 return;
             }
 
-            showLoading();
+            showLoading('Fetching page content...');
 
             try {
-                // Try to fetch the page
+                // Fetch page content
                 const content = await fetchPageContent(url);
-                
+
                 if (!content) {
                     hideLoading();
                     fallbackSection.classList.add('active');
                     return;
                 }
 
-                processAnalysis(content, keywords);
+                // Fetch PageSpeed (in parallel - uses built-in key if none provided)
+                updateLoadingStep('Analyzing content and checking page speed...');
+
+                const pageSpeedData = await fetchPageSpeedInsights(url, apiKey);
+
+                processAnalysis(content, keywords, pageSpeedData);
             } catch (error) {
                 hideLoading();
                 showError('Error analyzing page. Please try pasting the content manually.');
@@ -1095,11 +1612,13 @@
         }
 
         // Analyze from pasted content
-        function analyzeFromContent() {
+        async function analyzeFromContent() {
             hideError();
-            
+
             const content = pageContentInput.value.trim();
             const keywordsRaw = keywordsInput.value.trim();
+            const apiKey = apiKeyInput.value.trim();
+            const url = pageUrlInput.value.trim();
 
             if (!content) {
                 showError('Please paste your landing page content');
@@ -1117,26 +1636,31 @@
                 return;
             }
 
-            showLoading();
-            
-            // Small delay for UX
-            setTimeout(() => {
-                processAnalysis(content, keywords);
-            }, 500);
+            showLoading('Analyzing content...');
+
+            // Get PageSpeed if URL provided (uses built-in key)
+            let pageSpeedData = null;
+            if (url) {
+                updateLoadingStep('Checking page speed...');
+                pageSpeedData = await fetchPageSpeedInsights(url, apiKey);
+            }
+
+            processAnalysis(content, keywords, pageSpeedData);
         }
 
         // Process the analysis
-        function processAnalysis(content, keywords) {
+        function processAnalysis(content, keywords, pageSpeedData) {
             try {
+                updateLoadingStep('Processing results...');
+
                 const pageData = parsePageContent(content);
                 const keywordResults = analyzeKeywords(pageData, keywords);
-                const recommendations = generateRecommendations(pageData, keywordResults, keywords);
-                const score = calculateScore(pageData, keywordResults, keywords);
+                const score = calculateScore(pageData, keywordResults, pageSpeedData);
+                const recommendations = generateRecommendations(pageData, keywordResults, keywords, pageSpeedData);
 
                 hideLoading();
-                renderResults(pageData, keywordResults, keywords, recommendations, score);
-                
-                // Hide fallback if it was showing
+                renderResults(pageData, keywordResults, keywords, recommendations, score, pageSpeedData);
+
                 fallbackSection.classList.remove('active');
             } catch (error) {
                 hideLoading();
@@ -1145,7 +1669,7 @@
             }
         }
 
-        // Allow Enter key to trigger analysis
+        // Enter key handlers
         pageUrlInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') analyzePage();
         });
