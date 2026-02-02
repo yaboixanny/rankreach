@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageScore Pro - Landing Page Quality Score Analyzer | Rank Reach</title>
+    <meta name="description" content="Analyze your landing page for Google Ads Quality Score optimization. Get actionable recommendations to improve ad relevance and lower your CPC.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --bg-card-hover: #22222e;
+            --accent-primary: #00d4aa;
+            --accent-secondary: #00a888;
+            --accent-glow: rgba(0, 212, 170, 0.15);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #606070;
+            --border-color: #2a2a3a;
+            --danger: #ff6b6b;
+            --warning: #ffd93d;
+            --success: #00d4aa;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Subtle grid background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 170, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-top: 2rem;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text span {
+            color: var(--accent-primary);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Input Section */
+        .input-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        input[type="url"],
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        input[type="url"]:focus,
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .keywords-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent-primary);
+        }
+
+        /* Loading State */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Results Section */
+        .results-section {
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Score Card */
+        .score-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-value {
+            font-size: 4rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-value.score-high { color: var(--success); }
+        .score-value.score-medium { color: var(--warning); }
+        .score-value.score-low { color: var(--danger); }
+
+        .score-summary {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Analysis Categories */
+        .analysis-grid {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .analysis-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .analysis-card:hover {
+            border-color: var(--accent-primary);
+            background: var(--bg-card-hover);
+        }
+
+        .analysis-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .analysis-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .analysis-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .analysis-score {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            background: var(--bg-secondary);
+        }
+
+        .analysis-score.high { color: var(--success); }
+        .analysis-score.medium { color: var(--warning); }
+        .analysis-score.low { color: var(--danger); }
+
+        .analysis-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .analysis-content ul {
+            list-style: none;
+            margin-top: 0.75rem;
+        }
+
+        .analysis-content li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .analysis-content li:last-child {
+            border-bottom: none;
+        }
+
+        .analysis-content li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .analysis-content li.found::before { background: var(--success); }
+        .analysis-content li.missing::before { background: var(--danger); }
+        .analysis-content li.partial::before { background: var(--warning); }
+
+        /* Recommendations */
+        .recommendations {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .recommendations h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .recommendation-item {
+            padding: 1.25rem;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--accent-primary);
+        }
+
+        .recommendation-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .recommendation-priority {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .priority-high {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--danger);
+        }
+
+        .priority-medium {
+            background: rgba(255, 217, 61, 0.2);
+            color: var(--warning);
+        }
+
+        .priority-low {
+            background: rgba(0, 212, 170, 0.2);
+            color: var(--success);
+        }
+
+        .recommendation-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .recommendation-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Fallback Section */
+        .fallback-section {
+            display: none;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .fallback-section.active {
+            display: block;
+        }
+
+        .fallback-notice {
+            background: rgba(255, 217, 61, 0.1);
+            border: 1px solid rgba(255, 217, 61, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--warning);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Error State */
+        .error-message {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            color: var(--danger);
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .input-section,
+            .score-card,
+            .recommendations {
+                padding: 1.5rem;
+            }
+
+            .score-value {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">P</div>
+                <div class="logo-text">PageScore<span>Pro</span></div>
+            </div>
+            <h1>Landing Page Quality Score Analyzer</h1>
+            <p class="subtitle">Optimize your landing pages for Google Ads. Get actionable recommendations to improve relevance, boost Quality Score, and lower your CPC.</p>
+        </header>
+
+        <section class="input-section">
+            <div class="input-group">
+                <label for="pageUrl">Landing Page URL</label>
+                <input type="url" id="pageUrl" placeholder="https://example.com/landing-page" autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label for="keywords">Target Keywords</label>
+                <input type="text" id="keywords" placeholder="google ads agency, ppc management, paid search">
+                <p class="keywords-hint">Enter comma-separated keywords you're targeting with your ads</p>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <div class="input-group">
+                <button class="btn btn-primary" id="analyzeBtn" onclick="analyzePage()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    Analyze Landing Page
+                </button>
+            </div>
+
+            <div class="fallback-section" id="fallbackSection">
+                <div class="fallback-notice">
+                    ⚠️ Unable to fetch the URL directly. Please paste your landing page content below.
+                </div>
+                <div class="input-group">
+                    <label for="pageContent">Page Content</label>
+                    <textarea id="pageContent" placeholder="Paste your landing page HTML or text content here..."></textarea>
+                </div>
+                <button class="btn btn-secondary" onclick="analyzeFromContent()">Analyze Pasted Content</button>
+            </div>
+        </section>
+
+        <div class="loading" id="loadingState">
+            <div class="spinner"></div>
+            <p class="loading-text">Analyzing your landing page...</p>
+        </div>
+
+        <section class="results-section" id="resultsSection">
+            <div class="score-card">
+                <div class="score-label">Landing Page Relevance Score</div>
+                <div class="score-value" id="overallScore">--</div>
+                <p class="score-summary" id="scoreSummary">Analyzing...</p>
+            </div>
+
+            <div class="analysis-grid" id="analysisGrid">
+                <!-- Analysis cards will be inserted here -->
+            </div>
+
+            <div class="recommendations">
+                <h3>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/>
+                    </svg>
+                    Recommendations to Improve Quality Score
+                </h3>
+                <div id="recommendationsList">
+                    <!-- Recommendations will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Built by <a href="https://gorankreach.com" target="_blank">Rank Reach</a> • Helping businesses dominate local search</p>
+        </footer>
+    </div>
+
+    <script>
+        // Configuration - Update this with your Cloudflare Worker URL
+        const WORKER_URL = 'https://qualityscore-fetcher.alxndrstfn.workers.dev'; // e.g., https://page-fetcher.your-subdomain.workers.dev
+
+        // DOM Elements
+        const pageUrlInput = document.getElementById('pageUrl');
+        const keywordsInput = document.getElementById('keywords');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const loadingState = document.getElementById('loadingState');
+        const resultsSection = document.getElementById('resultsSection');
+        const errorMessage = document.getElementById('errorMessage');
+        const fallbackSection = document.getElementById('fallbackSection');
+        const pageContentInput = document.getElementById('pageContent');
+
+        // Show error
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('active');
+        }
+
+        // Hide error
+        function hideError() {
+            errorMessage.classList.remove('active');
+        }
+
+        // Show loading
+        function showLoading() {
+            loadingState.classList.add('active');
+            resultsSection.classList.remove('active');
+            analyzeBtn.disabled = true;
+        }
+
+        // Hide loading
+        function hideLoading() {
+            loadingState.classList.remove('active');
+            analyzeBtn.disabled = false;
+        }
+
+        // Fetch page content via Worker
+        async function fetchPageContent(url) {
+            // If no worker URL configured, try direct fetch (will likely fail due to CORS)
+            if (WORKER_URL === 'YOUR_CLOUDFLARE_WORKER_URL') {
+                // Try direct fetch first
+                try {
+                    const response = await fetch(url, { mode: 'cors' });
+                    if (response.ok) {
+                        return await response.text();
+                    }
+                } catch (e) {
+                    // Direct fetch failed, show fallback
+                    return null;
+                }
+                return null;
+            }
+
+            try {
+                const response = await fetch(`${WORKER_URL}?url=${encodeURIComponent(url)}`);
+                if (!response.ok) {
+                    throw new Error('Failed to fetch page');
+                }
+                const data = await response.json();
+                return data.content;
+            } catch (error) {
+                console.error('Worker fetch error:', error);
+                return null;
+            }
+        }
+
+        // Parse HTML and extract relevant data
+        function parsePageContent(html) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+
+            // Extract text content
+            const title = doc.querySelector('title')?.textContent || '';
+            const metaDescription = doc.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+            const h1s = Array.from(doc.querySelectorAll('h1')).map(el => el.textContent.trim());
+            const h2s = Array.from(doc.querySelectorAll('h2')).map(el => el.textContent.trim());
+            const h3s = Array.from(doc.querySelectorAll('h3')).map(el => el.textContent.trim());
+            
+            // Get body text (excluding scripts and styles)
+            const bodyClone = doc.body.cloneNode(true);
+            bodyClone.querySelectorAll('script, style, noscript').forEach(el => el.remove());
+            const bodyText = bodyClone.textContent.replace(/\s+/g, ' ').trim();
+
+            // Check for forms and CTAs
+            const forms = doc.querySelectorAll('form');
+            const buttons = doc.querySelectorAll('button, input[type="submit"], .btn, .button, [class*="cta"]');
+            const phoneNumbers = bodyText.match(/[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}/g) || [];
+            
+            // Check for trust signals
+            const hasTestimonials = /testimonial|review|rating|star/i.test(html);
+            const hasTrustBadges = /trust|secure|certified|guarantee|badge/i.test(html);
+            const hasPrivacyPolicy = doc.querySelector('a[href*="privacy"]') !== null;
+
+            return {
+                title,
+                metaDescription,
+                h1s,
+                h2s,
+                h3s,
+                bodyText,
+                wordCount: bodyText.split(/\s+/).length,
+                hasForm: forms.length > 0,
+                formCount: forms.length,
+                ctaCount: buttons.length,
+                phoneNumbers,
+                hasTestimonials,
+                hasTrustBadges,
+                hasPrivacyPolicy
+            };
+        }
+
+        // Analyze keyword presence
+        function analyzeKeywords(pageData, keywords) {
+            const results = {
+                title: { found: [], missing: [], partial: [] },
+                metaDescription: { found: [], missing: [], partial: [] },
+                h1: { found: [], missing: [], partial: [] },
+                h2h3: { found: [], missing: [], partial: [] },
+                bodyContent: { found: [], missing: [], partial: [] }
+            };
+
+            keywords.forEach(keyword => {
+                const kw = keyword.toLowerCase().trim();
+                const kwWords = kw.split(/\s+/);
+
+                // Check title
+                if (pageData.title.toLowerCase().includes(kw)) {
+                    results.title.found.push(keyword);
+                } else if (kwWords.some(w => pageData.title.toLowerCase().includes(w))) {
+                    results.title.partial.push(keyword);
+                } else {
+                    results.title.missing.push(keyword);
+                }
+
+                // Check meta description
+                if (pageData.metaDescription.toLowerCase().includes(kw)) {
+                    results.metaDescription.found.push(keyword);
+                } else if (kwWords.some(w => pageData.metaDescription.toLowerCase().includes(w))) {
+                    results.metaDescription.partial.push(keyword);
+                } else {
+                    results.metaDescription.missing.push(keyword);
+                }
+
+                // Check H1
+                const h1Text = pageData.h1s.join(' ').toLowerCase();
+                if (h1Text.includes(kw)) {
+                    results.h1.found.push(keyword);
+                } else if (kwWords.some(w => h1Text.includes(w))) {
+                    results.h1.partial.push(keyword);
+                } else {
+                    results.h1.missing.push(keyword);
+                }
+
+                // Check H2/H3
+                const h2h3Text = [...pageData.h2s, ...pageData.h3s].join(' ').toLowerCase();
+                if (h2h3Text.includes(kw)) {
+                    results.h2h3.found.push(keyword);
+                } else if (kwWords.some(w => h2h3Text.includes(w))) {
+                    results.h2h3.partial.push(keyword);
+                } else {
+                    results.h2h3.missing.push(keyword);
+                }
+
+                // Check body content
+                const bodyLower = pageData.bodyText.toLowerCase();
+                if (bodyLower.includes(kw)) {
+                    results.bodyContent.found.push(keyword);
+                } else if (kwWords.some(w => bodyLower.includes(w))) {
+                    results.bodyContent.partial.push(keyword);
+                } else {
+                    results.bodyContent.missing.push(keyword);
+                }
+            });
+
+            return results;
+        }
+
+        // Calculate keyword density
+        function calculateKeywordDensity(bodyText, keywords) {
+            const wordCount = bodyText.split(/\s+/).length;
+            const bodyLower = bodyText.toLowerCase();
+            
+            const densities = {};
+            keywords.forEach(kw => {
+                const regex = new RegExp(kw.toLowerCase().trim(), 'gi');
+                const matches = bodyLower.match(regex) || [];
+                densities[kw] = ((matches.length / wordCount) * 100).toFixed(2);
+            });
+
+            return densities;
+        }
+
+        // Generate recommendations
+        function generateRecommendations(pageData, keywordResults, keywords) {
+            const recommendations = [];
+
+            // Title recommendations
+            if (keywordResults.title.missing.length > 0) {
+                recommendations.push({
+                    priority: 'high',
+                    title: 'Add primary keywords to your page title',
+                    description: `Your title tag is missing: "${keywordResults.title.missing.join('", "')}". Include your most important keyword naturally in the title for better relevance signals.`
+                });
+            }
+
+            // Meta description recommendations
+            if (keywordResults.metaDescription.missing.length > 0) {
+                recommendations.push({
+                    priority: 'high',
+                    title: 'Optimize your meta description',
+                    description: `Add these keywords to your meta description: "${keywordResults.metaDescription.missing.join('", "')}". This improves ad-to-landing-page message match.`
+                });
+            }
+
+            // H1 recommendations
+            if (pageData.h1s.length === 0) {
+                recommendations.push({
+                    priority: 'high',
+                    title: 'Add an H1 heading',
+                    description: 'Your page is missing an H1 heading. Add a clear, keyword-rich H1 that matches your ad messaging.'
+                });
+            } else if (keywordResults.h1.missing.length === keywords.length) {
+                recommendations.push({
+                    priority: 'high',
+                    title: 'Include keywords in your H1',
+                    description: `Your H1 doesn't contain any target keywords. Rewrite it to include "${keywords[0]}" for better relevance.`
+                });
+            }
+
+            // Content recommendations
+            if (pageData.wordCount < 300) {
+                recommendations.push({
+                    priority: 'medium',
+                    title: 'Add more content to your page',
+                    description: `Your page has only ${pageData.wordCount} words. Aim for at least 500-800 words of relevant content to demonstrate topical depth.`
+                });
+            }
+
+            // CTA recommendations
+            if (!pageData.hasForm && pageData.ctaCount === 0) {
+                recommendations.push({
+                    priority: 'high',
+                    title: 'Add a clear call-to-action',
+                    description: 'Your page lacks forms or clear CTAs. Add a prominent contact form or action button above the fold.'
+                });
+            }
+
+            // Trust signal recommendations
+            if (!pageData.hasTestimonials) {
+                recommendations.push({
+                    priority: 'medium',
+                    title: 'Add social proof',
+                    description: 'Consider adding testimonials, reviews, or case studies to build trust and improve conversion rates.'
+                });
+            }
+
+            if (!pageData.hasTrustBadges) {
+                recommendations.push({
+                    priority: 'low',
+                    title: 'Add trust badges',
+                    description: 'Include trust indicators like security badges, certifications, or guarantees to increase visitor confidence.'
+                });
+            }
+
+            // Phone number for local businesses
+            if (pageData.phoneNumbers.length === 0) {
+                recommendations.push({
+                    priority: 'medium',
+                    title: 'Display contact information prominently',
+                    description: 'No phone number detected. For local businesses, displaying a phone number can improve trust and conversion rates.'
+                });
+            }
+
+            // Subheading recommendations
+            if (pageData.h2s.length < 2) {
+                recommendations.push({
+                    priority: 'medium',
+                    title: 'Add more section headings',
+                    description: 'Use H2 and H3 headings to structure your content and include secondary keywords. This helps both users and search engines understand your page.'
+                });
+            }
+
+            return recommendations;
+        }
+
+        // Calculate overall score
+        function calculateScore(pageData, keywordResults, keywords) {
+            let score = 0;
+            const totalKeywords = keywords.length;
+
+            // Title score (20 points max)
+            score += (keywordResults.title.found.length / totalKeywords) * 15;
+            score += (keywordResults.title.partial.length / totalKeywords) * 5;
+
+            // Meta description score (15 points max)
+            score += (keywordResults.metaDescription.found.length / totalKeywords) * 10;
+            score += (keywordResults.metaDescription.partial.length / totalKeywords) * 5;
+
+            // H1 score (20 points max)
+            if (pageData.h1s.length > 0) {
+                score += 5;
+                score += (keywordResults.h1.found.length / totalKeywords) * 10;
+                score += (keywordResults.h1.partial.length / totalKeywords) * 5;
+            }
+
+            // Body content score (15 points max)
+            score += (keywordResults.bodyContent.found.length / totalKeywords) * 10;
+            score += (keywordResults.bodyContent.partial.length / totalKeywords) * 5;
+
+            // Content depth (10 points max)
+            if (pageData.wordCount >= 800) score += 10;
+            else if (pageData.wordCount >= 500) score += 7;
+            else if (pageData.wordCount >= 300) score += 4;
+
+            // CTA/Form presence (10 points max)
+            if (pageData.hasForm) score += 10;
+            else if (pageData.ctaCount > 0) score += 5;
+
+            // Trust signals (10 points max)
+            if (pageData.hasTestimonials) score += 4;
+            if (pageData.hasTrustBadges) score += 3;
+            if (pageData.hasPrivacyPolicy) score += 3;
+
+            return Math.min(100, Math.round(score));
+        }
+
+        // Render results
+        function renderResults(pageData, keywordResults, keywords, recommendations, score) {
+            // Update score
+            const scoreEl = document.getElementById('overallScore');
+            scoreEl.textContent = score;
+            scoreEl.className = 'score-value';
+            if (score >= 70) {
+                scoreEl.classList.add('score-high');
+            } else if (score >= 40) {
+                scoreEl.classList.add('score-medium');
+            } else {
+                scoreEl.classList.add('score-low');
+            }
+
+            // Update summary
+            const summaryEl = document.getElementById('scoreSummary');
+            if (score >= 70) {
+                summaryEl.textContent = 'Great relevance! Your landing page is well-optimized for your target keywords.';
+            } else if (score >= 40) {
+                summaryEl.textContent = 'Room for improvement. Follow the recommendations below to boost your Quality Score.';
+            } else {
+                summaryEl.textContent = 'Needs work. Your landing page has significant optimization opportunities.';
+            }
+
+            // Render analysis cards
+            const analysisGrid = document.getElementById('analysisGrid');
+            analysisGrid.innerHTML = '';
+
+            const sections = [
+                { key: 'title', name: 'Page Title', icon: '📝' },
+                { key: 'metaDescription', name: 'Meta Description', icon: '📋' },
+                { key: 'h1', name: 'H1 Heading', icon: '🎯' },
+                { key: 'h2h3', name: 'Subheadings', icon: '📑' },
+                { key: 'bodyContent', name: 'Body Content', icon: '📄' }
+            ];
+
+            sections.forEach(section => {
+                const data = keywordResults[section.key];
+                const total = keywords.length;
+                const foundCount = data.found.length + (data.partial.length * 0.5);
+                const sectionScore = Math.round((foundCount / total) * 100);
+                
+                let scoreClass = 'low';
+                if (sectionScore >= 70) scoreClass = 'high';
+                else if (sectionScore >= 40) scoreClass = 'medium';
+
+                const card = document.createElement('div');
+                card.className = 'analysis-card';
+                card.innerHTML = `
+                    <div class="analysis-header">
+                        <div class="analysis-title">
+                            <span class="analysis-icon">${section.icon}</span>
+                            ${section.name}
+                        </div>
+                        <span class="analysis-score ${scoreClass}">${sectionScore}%</span>
+                    </div>
+                    <div class="analysis-content">
+                        <ul>
+                            ${data.found.map(kw => `<li class="found">✓ "${kw}" found</li>`).join('')}
+                            ${data.partial.map(kw => `<li class="partial">◐ "${kw}" partially matched</li>`).join('')}
+                            ${data.missing.map(kw => `<li class="missing">✗ "${kw}" not found</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+                analysisGrid.appendChild(card);
+            });
+
+            // Render recommendations
+            const recommendationsList = document.getElementById('recommendationsList');
+            recommendationsList.innerHTML = '';
+
+            if (recommendations.length === 0) {
+                recommendationsList.innerHTML = '<p style="color: var(--success);">🎉 Great job! No critical improvements needed.</p>';
+            } else {
+                recommendations.forEach(rec => {
+                    const item = document.createElement('div');
+                    item.className = 'recommendation-item';
+                    item.innerHTML = `
+                        <span class="recommendation-priority priority-${rec.priority}">${rec.priority} priority</span>
+                        <div class="recommendation-title">${rec.title}</div>
+                        <div class="recommendation-desc">${rec.description}</div>
+                    `;
+                    recommendationsList.appendChild(item);
+                });
+            }
+
+            // Show results
+            resultsSection.classList.add('active');
+        }
+
+        // Main analyze function
+        async function analyzePage() {
+            hideError();
+            
+            const url = pageUrlInput.value.trim();
+            const keywordsRaw = keywordsInput.value.trim();
+
+            if (!url) {
+                showError('Please enter a landing page URL');
+                return;
+            }
+
+            if (!keywordsRaw) {
+                showError('Please enter at least one target keyword');
+                return;
+            }
+
+            // Parse keywords
+            const keywords = keywordsRaw.split(',').map(k => k.trim()).filter(k => k.length > 0);
+            if (keywords.length === 0) {
+                showError('Please enter valid keywords separated by commas');
+                return;
+            }
+
+            showLoading();
+
+            try {
+                // Try to fetch the page
+                const content = await fetchPageContent(url);
+                
+                if (!content) {
+                    hideLoading();
+                    fallbackSection.classList.add('active');
+                    return;
+                }
+
+                processAnalysis(content, keywords);
+            } catch (error) {
+                hideLoading();
+                showError('Error analyzing page. Please try pasting the content manually.');
+                fallbackSection.classList.add('active');
+            }
+        }
+
+        // Analyze from pasted content
+        function analyzeFromContent() {
+            hideError();
+            
+            const content = pageContentInput.value.trim();
+            const keywordsRaw = keywordsInput.value.trim();
+
+            if (!content) {
+                showError('Please paste your landing page content');
+                return;
+            }
+
+            if (!keywordsRaw) {
+                showError('Please enter at least one target keyword');
+                return;
+            }
+
+            const keywords = keywordsRaw.split(',').map(k => k.trim()).filter(k => k.length > 0);
+            if (keywords.length === 0) {
+                showError('Please enter valid keywords separated by commas');
+                return;
+            }
+
+            showLoading();
+            
+            // Small delay for UX
+            setTimeout(() => {
+                processAnalysis(content, keywords);
+            }, 500);
+        }
+
+        // Process the analysis
+        function processAnalysis(content, keywords) {
+            try {
+                const pageData = parsePageContent(content);
+                const keywordResults = analyzeKeywords(pageData, keywords);
+                const recommendations = generateRecommendations(pageData, keywordResults, keywords);
+                const score = calculateScore(pageData, keywordResults, keywords);
+
+                hideLoading();
+                renderResults(pageData, keywordResults, keywords, recommendations, score);
+                
+                // Hide fallback if it was showing
+                fallbackSection.classList.remove('active');
+            } catch (error) {
+                hideLoading();
+                showError('Error processing page content. Please try again.');
+                console.error(error);
+            }
+        }
+
+        // Allow Enter key to trigger analysis
+        pageUrlInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') analyzePage();
+        });
+
+        keywordsInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') analyzePage();
+        });
+    </script>
+</body>
+</html>
